@@ -47,7 +47,7 @@ RUN dnf -y copr enable lionheartp/Hyprland && \
 COPY files/etc/greetd/config.toml /etc/greetd/config.toml
 
 # 5. Copy default umbriel and noctalia configs for new users
-COPY files/etc/skel/ /etc/skel/
+COPY files/config/ /etc/skel/.config/
 
 # 6. Enable greetd as the graphical display manager
 RUN systemctl enable greetd.service && \

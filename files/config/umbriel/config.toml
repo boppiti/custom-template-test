@@ -1,0 +1,171 @@
+[general]
+autostart = ["noctalia"]
+mod_key = "Super"
+xwayland = true
+show_cheatsheet = false
+
+[environment]
+# Wayland toolkits
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+SDL_VIDEODRIVER = "wayland"
+MOZ_ENABLE_WAYLAND = "1"
+GDK_BACKEND = "wayland,x11,*"
+QT_QPA_PLATFORM = "wayland;xcb"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+
+# Java / PrismLauncher fix
+_JAVA_AWT_WM_NONREPARENTING = "1"
+
+# NVIDIA hardware acceleration
+LIBVA_DRIVER_NAME = "nvidia"
+__GLX_VENDOR_LIBRARY_NAME = "nvidia"
+NVD_BACKEND = "direct"
+
+# Cursor theme
+XCURSOR_THEME = "Bibata-Modern-Ice"
+XCURSOR_SIZE = "24"
+
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+size = 24
+follows_focus = false
+
+[input.keyboard]
+repeat_rate = 25
+repeat_delay = 600
+track_layout = "global"
+
+[input.mouse]
+accel_profile = "flat"
+sensitivity = 0.0
+#scroll_wheel_step = 60
+
+[input.focus]
+follows_mouse = "off"
+follows_mouse_max_scroll = 0.5
+
+
+[output.DP-1]
+mode = "3440x1440@157"
+position = [0, 0]
+scale = 1.00
+color_profile = "edid"
+vrr = "disabled"
+bit_depth = 10
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+outer_border_width = 0
+corner_radius = 12
+drag_opacity = 0.70
+opaque_fullscreen = false
+
+[appearance.blur]
+enabled = true
+optimized = false
+passes = 4
+radius = 8
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.1
+
+[appearance.shadow]
+enabled = true
+softness = 16
+offset_x = 4
+offset_y = 4
+
+[colors]
+shadow = "#00000070"
+
+# Glass Effect: enable blur on all windows with frosted transparency
+[[window_rule]]
+blur = true
+blur_popups = true
+blur_optimized = false
+blur_ignore_alpha = 0.05
+
+[[window_rule]]
+match.is_focused = true
+opacity = 0.90
+
+[[window_rule]]
+match.is_focused = false
+opacity = 0.70
+
+[[window_rule]]
+match.app_id = "^org[.]zen_browser[.]zen$|^zen(-beta)?$"
+default_workspace = 1
+opacity = 1.0
+blur = false
+
+[[window_rule]]
+match.app_id = "^mpv$"
+default_floating = true
+default_floating_size = { width = 0.6, height = 0.4 }
+opacity = 1.0
+blur = false
+
+[[window_rule]]
+match.app_id = "dev.noctalia.luciole-chooser"
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
+match.app_id = "dev.noctalia.luciole"
+default_floating_size_px = { width = 1700, height = 900 }
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+blur = true
+blur_ignore_alpha = 0.5
+blur_optimized = false
+blur_popups = true
+
+[keybinds]
+"Mod+S" = "spawn noctalia msg panel-toggle control-center"
+"Mod+Comma" = "spawn noctalia msg settings-toggle"
+"Mod+Shift+P" = "spawn noctalia msg screenshot-region"
+"Alt+Tab" = "spawn noctalia msg window-switcher hold"
+"Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
+"XF86AudioRaiseVolume" = "spawn noctalia msg volume-up"
+"XF86AudioLowerVolume" = "spawn noctalia msg volume-down"
+"XF86AudioMute" = "spawn noctalia msg volume-mute"
+"XF86MonBrightnessUp" = "spawn noctalia msg brightness-up"
+"XF86MonBrightnessDown" = "spawn noctalia msg brightness-down"
+
+#Apps
+"Mod+Return" = { action = "spawn ghostty", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+
+# Window state and layout
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+
+# Workspaces
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+Ctrl+1" = "window-move-to-workspace --index 1"
+"Mod+Ctrl+2" = "window-move-to-workspace --index 2"
+"Mod+Ctrl+3" = "window-move-to-workspace --index 3"
+"Mod+Ctrl+4" = "window-move-to-workspace --index 4"
+
+#Floating Layout
+[layout]
+mode = "stacking"
+[appearance.title_bar]
+mode = "on"
+
+
+[include.optional]
+files = ["animations.toml", "noctalia.toml"]

@@ -1,0 +1,59 @@
+[animation]
+enabled = true
+duration_ms = 250
+curve = "easeoutquint"
+
+[animation.windows_in]
+enabled = true
+curve = "spring:0.92,420"
+style = "popin"
+scale = 0.85
+
+[animation.windows_out]
+enabled = true
+curve = "spring:1,600"
+style = "popin"
+scale = 0.88
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1,380"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,380"
+
+[animation.windows_opacity]
+enabled = true
+curve = "spring:1,450"
+
+[animation.workspaces]
+style = "slide"
+enabled = true
+curve = "spring:1,400"
+
+[animation.overview]
+enabled = true
+curve = "spring:1,420"
+workspace_curve = "spring:1,500"
+
+[animation.scratchpad]
+enabled = true
+curve = "spring:1,420"
+dim = 0.8
+blur = false
+
+[animation.dialogs]
+enabled = true
+dim = 0.3
+
+[animation.border]
+enabled = true
+curve = "spring:1,450"
+
+[animation.dim_unfocused]
+enabled = false
+dim = 0.0
+
+[animation.layers]
+enabled = false
